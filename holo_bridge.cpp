@@ -1,0 +1,28 @@
+#define wWinMain HoloLegacyMain
+#include "holo/RustChroma.cpp"
+#undef wWinMain
+#include "json.hpp"
+using json=nlohmann::json;
+static std::unique_ptr<App> engine;
+static HANDLE holoMutex=nullptr;
+static ULONG_PTR holoToken=0;
+static HWND holoWindow=nullptr;
+static std::string u8(const std::wstring&s){int n=WideCharToMultiByte(CP_UTF8,0,s.data(),int(s.size()),nullptr,0,nullptr,nullptr);std::string r(n,0);WideCharToMultiByte(CP_UTF8,0,s.data(),int(s.size()),r.data(),n,nullptr,nullptr);return r;}
+static std::wstring w8(const std::string&s){int n=MultiByteToWideChar(CP_UTF8,0,s.data(),int(s.size()),nullptr,0);std::wstring r(n,0);MultiByteToWideChar(CP_UTF8,0,s.data(),int(s.size()),r.data(),n);return r;}
+static LRESULT CALLBACK EngineProc(HWND h,UINT m,WPARAM w,LPARAM l){if(engine){if(m==WM_TIMER){engine->Capture();return 0;}if(m==WM_HOTKEY){if(w==1){if(engine->active)engine->Stop();else engine->Apply();}else engine->Action(62);return 0;}}return DefWindowProcW(h,m,w,l);}
+static void InitEngine(){if(engine)return;holoMutex=CreateMutexW(nullptr,FALSE,L"Local\\RustChromaSingleton");if(GetLastError()==ERROR_ALREADY_EXISTS){CloseHandle(holoMutex);holoMutex=nullptr;throw std::runtime_error("Закрой отдельный HoloFlow через трей, затем повтори действие.");}GdiplusStartupInput input;GdiplusStartup(&holoToken,&input,nullptr);auto instance=GetModuleHandleW(nullptr);WNDCLASSW wc{};wc.lpfnWndProc=EngineProc;wc.hInstance=instance;wc.lpszClassName=L"HoloPillEngine";RegisterClassW(&wc);holoWindow=CreateWindowW(wc.lpszClassName,L"",0,0,0,0,0,HWND_MESSAGE,nullptr,instance,nullptr);engine=std::make_unique<App>(instance);engine->hwnd=holoWindow;engine->mag=MagInitialize()!=FALSE;if(engine->mag)MagGetFullscreenColorEffect(&engine->original);engine->worker.Start(instance);bool a=RegisterHotKey(holoWindow,1,(engine->effectBind>>16)|MOD_NOREPEAT,engine->effectBind&255)!=FALSE;bool b=RegisterHotKey(holoWindow,2,(engine->presetBind>>16)|MOD_NOREPEAT,engine->presetBind&255)!=FALSE;if(!a||!b)engine->status=L"Горячая клавиша занята другим приложением.";SetTimer(holoWindow,1,100,nullptr);}
+static json Snapshot(){auto&s=engine->s;json names=json::array();engine->Refresh();for(auto&n:engine->profiles)names.push_back(u8(n));return {{"brightness",s.brightness},{"contrast",s.contrast},{"saturation",s.saturation},{"hue",s.hue},{"area",s.area},{"threshold",s.threshold},{"source",s.source},{"hz",s.hz},{"period",s.period},{"key",s.key},{"breathing",s.breathing},{"aim",s.aim},{"a",s.a},{"b",s.b},{"active",engine->active},{"status",u8(engine->status)},{"profiles",names},{"effectKey",u8(BindingName(engine->effectBind))},{"presetKey",u8(BindingName(engine->presetBind))},{"captureError",long(engine->worker.Error())}};}
+json HoloRequest(const json&q){InitEngine();std::string op=q.at("op");if(op=="holoStatus")return Snapshot();if(op=="holoSet"){auto v=q.at("values");auto&s=engine->s;
+#define HI(k) if(v.contains(#k))s.k=v.at(#k).get<int>();
+#define HB(k) if(v.contains(#k))s.k=v.at(#k).get<bool>();
+HI(brightness) HI(contrast) HI(saturation) HI(hue) HI(area) HI(threshold) HI(source) HI(hz) HI(period) HI(a) HI(b) HB(key) HB(breathing) HB(aim)
+#undef HI
+#undef HB
+engine->Clamp();if(engine->active){engine->Apply();if(!engine->SendEffect())throw std::runtime_error(u8(engine->status));}if(!engine->Save(engine->folder/L"last.ini"))throw std::runtime_error(u8(engine->status));}
+else if(op=="holoEnable"){if(q.value("enabled",false)){if(!engine->mag)throw std::runtime_error("Windows Magnification API недоступен.");if(!engine->SendEffect())throw std::runtime_error("Windows отклонила цветовой фильтр.");engine->Apply();}else engine->Stop();}
+else if(op=="holoSave"){std::string n=q.at("name");if(n.empty()||n.size()>80||n=="last"||n=="ui"||n=="."||n==".."||n.find_first_of("<>:\"/\\|?*\r\n")!=std::string::npos||n.back()=='.'||n.back()==' ')throw std::runtime_error("Введи корректное имя пресета.");if(!engine->Save(engine->folder/(w8(n)+L".ini")))throw std::runtime_error("Не удалось сохранить пресет.");}
+else if(op=="holoLoad"){auto n=w8(q.at("name").get<std::string>());engine->Refresh();auto it=std::find(engine->profiles.begin(),engine->profiles.end(),n);if(it==engine->profiles.end())throw std::runtime_error("Пресет не найден.");engine->SelectProfile(int(it-engine->profiles.begin()));engine->Save(engine->folder/L"last.ini");}
+else if(op=="holoFolder")ShellExecuteW(nullptr,L"open",engine->folder.c_str(),nullptr,nullptr,SW_SHOWNORMAL);
+else if(op!="holoSet")throw std::runtime_error("Неизвестное действие HoloFlow.");return Snapshot();}
+void HoloShutdown(){if(engine){KillTimer(holoWindow,1);engine->worker.Stop();engine->Stop();engine->Save(engine->folder/L"last.ini");UnregisterHotKey(holoWindow,1);UnregisterHotKey(holoWindow,2);if(engine->mag)MagUninitialize();engine.reset();DestroyWindow(holoWindow);fontCache.clear();GdiplusShutdown(holoToken);}if(holoMutex){CloseHandle(holoMutex);holoMutex=nullptr;}}
+void HoloTest(){Settings s;auto m=Effect(s);auto identity=Identity();for(int i=0;i<5;i++)for(int j=0;j<5;j++)if(std::abs(m.transform[i][j]-identity.transform[i][j])>0.00001f)throw std::runtime_error("Holo neutral matrix failed");s.hue=180;s.saturation=200;s.contrast=150;m=Effect(s);for(auto&row:m.transform)for(auto v:row)if(!std::isfinite(v))throw std::runtime_error("Holo hue matrix failed");if(Recolor(0xff00ff00,RGB(255,87,51),45,0)!=0xffff5733)throw std::runtime_error("Custom reticle color failed");if(Recolor(0xffff0000,RGB(0,0,0),45,0)!=0)throw std::runtime_error("Reticle color isolation failed");if(AnimationColor(Settings{},0)!=Settings{}.a)throw std::runtime_error("Static reticle color failed");s.breathing=true;if(AnimationColor(s,0)==AnimationColor(s,1000))throw std::runtime_error("RGB animation failed");}

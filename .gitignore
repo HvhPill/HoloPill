@@ -1,0 +1,11 @@
+*.exe
+*.obj
+*.o
+*.res
+.vs/
+.build/
+build/
+test-data/
+test-output/
+test-result.txt
+preview-*.png
