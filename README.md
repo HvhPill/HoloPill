@@ -22,8 +22,8 @@
 
 Open [Releases](https://github.com/HvhPill/HoloPill/releases/latest).
 
-- **Installer:** run `HoloPill-Setup-3.0.4.exe`.
-- **Portable:** download `HoloPill-3.0.4-Portable.zip`, extract it, and run `HoloPill.exe`. Keep all supporting files and folders together.
+- **Installer:** run `HoloPill-Setup-3.0.5.exe`.
+- **Portable:** download `HoloPill-3.0.5-Portable.zip`, extract it, and run `HoloPill.exe`. Keep all supporting files and folders together.
 
 Requires Windows x64. The installer includes the Microsoft Edge WebView2 Runtime bootstrapper and installs the runtime when needed.
 
@@ -33,7 +33,7 @@ Color templates choose settings; use **Enable effects** to activate them. **My t
 
 ## Holosight
 
-Choose the target color, original in-game color and matching threshold. Recoloring affects similar pixels within the center capture region, including other objects with matching colors. The app uses screen capture and a transparent Windows window for this mode. Preview behavior does not establish compatibility with a particular game or anti-cheat system.
+Choose the target color, original in-game color and matching threshold. Recoloring runs continuously by default; enable **Only while holding RMB** to limit it to aiming. Older settings are migrated to this default. Recoloring affects similar pixels within the center capture region, including other objects with matching colors. The app uses screen capture and a transparent Windows window for this mode. Preview behavior does not establish compatibility with a particular game or anti-cheat system.
 
 Defaults: **F8** toggles effects; **F9** cycles saved HoloFlow presets. Previously customized HoloFlow shortcuts are retained. Closing HoloPill restores the captured original display filter.
 
@@ -77,3 +77,4 @@ HoloPill is a modified integration and is **not an official Synchro Nova release
 The Synchro Nova interface and reference images come from [Arean-Max/synchro-nova](https://github.com/Arean-Max/synchro-nova), copyright © 2026 Arean-Max, under GNU AGPL v3. Corresponding HoloPill source is included in this repository and the portable/source release.
 
 See [LICENSE](LICENSE), [NOTICE.md](NOTICE.md) and the `LICENSE-*.txt` files for upstream and dependency notices.
+

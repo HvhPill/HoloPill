@@ -1,6 +1,6 @@
 #define AppName "HoloPill"
 #ifndef AppVersion
-  #define AppVersion "3.0.4"
+  #define AppVersion "3.0.5"
 #endif
 #define AppPublisher "HvhPill"
 
@@ -62,3 +62,4 @@ Name: "{autodesktop}\HoloPill"; Filename: "{app}\HoloPill.exe"; Tasks: desktopic
 [Run]
 Filename: "{tmp}\MicrosoftEdgeWebView2Setup.exe"; Parameters: "/silent /install"; StatusMsg: "Installing Microsoft Edge WebView2 Runtime..."; Flags: waituntilterminated runhidden
 Filename: "{app}\HoloPill.exe"; Description: "Launch HoloPill"; Flags: postinstall nowait skipifsilent
+
