@@ -1,5 +1,15 @@
 # Changelog / История изменений
 
+## 3.0.4
+
+### English
+
+- Fixed the holosight recolor switch so enabling it also starts the effects.
+
+### Русский
+
+- Исправлено включение перекраски холика: переключатель теперь также запускает эффекты.
+
 ## 3.0.3
 
 ### English

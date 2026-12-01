@@ -1,7 +1,7 @@
 1 ICON "icon.ico"
 1 VERSIONINFO
-FILEVERSION 3,0,3,0
-PRODUCTVERSION 3,0,3,0
+FILEVERSION 3,0,4,0
+PRODUCTVERSION 3,0,4,0
 FILEOS 0x40004
 FILETYPE 0x1
 BEGIN
@@ -11,8 +11,8 @@ BEGIN
   BEGIN
    VALUE "FileDescription", "HoloPill"
    VALUE "ProductName", "HoloPill"
-   VALUE "FileVersion", "3.0.3"
-   VALUE "ProductVersion", "3.0.3"
+   VALUE "FileVersion", "3.0.4"
+   VALUE "ProductVersion", "3.0.4"
    VALUE "OriginalFilename", "HoloPill.exe"
   END
  END

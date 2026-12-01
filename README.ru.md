@@ -22,10 +22,10 @@
 
 Открой [Releases](https://github.com/HvhPill/HoloPill/releases/latest).
 
-- **Установщик:** запусти `HoloPill-Setup-3.0.3.exe`.
-- **Portable с исходниками:** распакуй ZIP целиком и запусти `HoloPill/HoloPill.exe`. Все файлы и папки должны оставаться рядом с EXE.
+- **Установщик:** запусти `HoloPill-Setup-3.0.4.exe`.
+- **Portable:** скачай `HoloPill-3.0.4-Portable.zip`, распакуй и запусти `HoloPill.exe`. Все файлы и папки должны оставаться рядом с EXE.
 
-Нужны Windows x64 и Microsoft Edge WebView2 Runtime. Установщик включает загрузчик WebView2 для компьютеров без runtime; для его скачивания нужен интернет.
+Нужна Windows x64. Установщик включает загрузчик Microsoft Edge WebView2 Runtime и при необходимости установит runtime.
 
 Перед запуском закрой отдельный HoloFlow через трей. В настройках выбери папку с `RustClient.exe`. Недоступный сохранённый путь к Rust больше не блокирует остальные разделы.
 

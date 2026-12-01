@@ -1,7 +1,7 @@
-HoloPill 3.0.3 — HoloFlow × HvHpill Tweak
+HoloPill 3.0.4 — HoloFlow × HvHpill Tweak
 
 ЗАПУСК
-Распакуй всю папку и запусти HoloPill.exe либо установи HoloPill-Setup-3.0.3.exe.
+Запусти HoloPill-Setup-3.0.4.exe либо распакуй portable-архив и запусти HoloPill.exe.
 Все файлы интерфейса, assets/, nova/ и WebView2Loader.dll нужны рядом с EXE.
 Требуется Microsoft Edge WebView2 Runtime.
 
@@ -59,6 +59,9 @@ nova/ — исходный интерфейс Synchro Nova, включая ис�
 Сборка: build.cmd / build.ps1, MSVC C++ Build Tools и Windows SDK.
 HoloPill.exe --test — изолированные нативные проверки.
 Лицензии зависимостей: LICENSE-*.txt.
+
+ИСПРАВЛЕНО В 3.0.4
+Переключатель перекраски холика теперь также запускает эффекты.
 
 ИСПРАВЛЕНО В 3.0.3
 Недоступная сохранённая папка Rust больше не блокирует загрузку разделов.

@@ -22,10 +22,10 @@
 
 Open [Releases](https://github.com/HvhPill/HoloPill/releases/latest).
 
-- **Installer:** run `HoloPill-Setup-3.0.3.exe`.
-- **Portable + source:** extract the entire ZIP, then run `HoloPill/HoloPill.exe`. Keep its supporting files and folders together.
+- **Installer:** run `HoloPill-Setup-3.0.4.exe`.
+- **Portable:** download `HoloPill-3.0.4-Portable.zip`, extract it, and run `HoloPill.exe`. Keep all supporting files and folders together.
 
-Requires Windows x64 and Microsoft Edge WebView2 Runtime. The installer includes a WebView2 bootstrapper for machines without the runtime; downloading the runtime requires internet access.
+Requires Windows x64. The installer includes the Microsoft Edge WebView2 Runtime bootstrapper and installs the runtime when needed.
 
 Close a standalone HoloFlow instance through its tray menu before starting HoloPill. In Settings, select the folder containing `RustClient.exe`. An unavailable saved Rust path no longer prevents other pages from loading.
 
